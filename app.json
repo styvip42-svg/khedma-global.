@@ -15,7 +15,8 @@
           "photosPermission": "Khedma uses your photos to add images to a job request.",
           "cameraPermission": "Khedma uses your camera to add images to a job request."
         }
-      ]
+      ],
+      "expo-font"
     ],
     "ios": {
       "supportsTablet": true,
