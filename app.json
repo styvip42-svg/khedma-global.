@@ -1,17 +1,19 @@
+
 {
   "expo": {
     "name": "Khedma",
     "slug": "khedma-global",
-    "extra": {
-  "eas": {
-    "projectId": "a08d8dd2-a1bd-427a-aff3-dc388c9fc3f6"
-  }
-},
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "scheme": "khedma",
+    "icon": "./icon.png",
     "newArchEnabled": true,
+    "extra": {
+      "eas": {
+        "projectId": "a08d8dd2-a1bd-427a-aff3-dc388c9fc3f6"
+      }
+    },
     "plugins": [
       "expo-router",
       [
@@ -38,4 +40,3 @@
     }
   }
 }
-"icon": "./icon.png"
