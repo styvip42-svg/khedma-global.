@@ -9,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -17,13 +18,23 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Build Android app with EAS
+      - name: Build Android APK with EAS
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-        run: npx --yes eas-cli@latest build --platform android --non-interactive --no-wait
+        run: npx eas-cli@latest build --platform android --profile preview --non-interactive --wait --json > eas-build.json
 
+      - name: Download APK
+        run: |
+          node -e 'const fs=require("fs"); const d=JSON.parse(fs.readFileSync("eas-build.json","utf8")); const b=Array.isArray(d)?d[d.length-1]:d; const u=b?.artifacts?.buildUrl; if(!u) throw new Error("APK URL not found"); fs.writeFileSync("apk-url.txt",u);'
+          curl -L "$(cat apk-url.txt)" -o KHEDMA.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: KHEDMA-Android-APK
+          path: KHEDMA.apk
+          retention-days: 7
