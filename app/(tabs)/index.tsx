@@ -8,6 +8,7 @@ import {
   Pressable,
   Modal,
   StatusBar,
+  Image,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
@@ -44,31 +45,37 @@ export default function HomeScreen() {
   const words = {
     welcome: isArabic ? "مرحباً بك في" : "Welcome to",
     subtitle: isArabic
-      ? "منصتك لاكتشاف الخدمات والمهنيين"
-      : "Your platform to discover services and professionals",
-    search: isArabic ? "ابحث عن خدمة أو طلب..." : "Search services or requests...",
-    categories: isArabic ? "استكشف الخدمات" : "Explore services",
+      ? "منصتك الشاملة للخدمات والمهنيين"
+      : "Your complete services marketplace",
+    search: isArabic ? "ابحث عن خدمة أو مهني..." : "Search for a service or professional...",
+    categories: isArabic ? "اكتشف جميع الخدمات" : "Explore all services",
     all: isArabic ? "الكل" : "All",
-    recent: isArabic ? "أحدث طلبات الخدمات" : "Latest service requests",
-    viewAll: isArabic ? "عرض الكل" : "View all",
-    post: isArabic ? "أضف طلباً" : "Post a request",
-    wallet: isArabic ? "المحفظة" : "Wallet",
+    recent: isArabic ? "أحدث طلبات العمل" : "Latest job requests",
+    post: isArabic ? "أضف طلب عمل" : "Post a job",
+    wallet: isArabic ? "محفظتي" : "My wallet",
     balance: isArabic ? "رصيدك الحالي" : "Your balance",
     points: isArabic ? "نقطة" : "Points",
     empty: isArabic ? "لا توجد طلبات مطابقة" : "No matching requests",
     location: isArabic ? "الموقع غير محدد" : "Location not specified",
-    details: isArabic ? "عرض التفاصيل" : "View details",
-    cost: isArabic ? "تكلفة فتح معلومات الاتصال" : "Contact unlock cost",
+    details: isArabic ? "التفاصيل" : "Details",
+    cost: isArabic ? "تكلفة كشف معلومات الاتصال" : "Contact unlock cost",
     dhikrTitle: isArabic ? "ذكر الله" : "Remember Allah",
     dhikr: isArabic
       ? "سُبْحَانَ اللهِ وَبِحَمْدِهِ، سُبْحَانَ اللهِ الْعَظِيمِ"
       : "Glory be to Allah and praise Him. Glory be to Allah, the Almighty.",
     dhikrMessage: isArabic
       ? "ابدأ يومك بذكر الله، واجعل عملك نافعاً ومباركاً."
-      : "Start your day remembering Allah and make your work beneficial.",
+      : "Start your day remembering Allah.",
     continue: isArabic ? "متابعة" : "Continue",
-    craft: isArabic ? "خدمات مهنية" : "Professional services",
-    online: isArabic ? "خدمات رقمية" : "Digital services",
+    join: isArabic ? "انضم إلينا كمهني" : "Join as a professional",
+    customer: isArabic ? "هل تبحث عن مهني؟" : "Looking for a professional?",
+    professional: isArabic ? "هل تريد الحصول على عمل؟" : "Looking for more jobs?",
+    customerAction: isArabic ? "انشر طلبك الآن" : "Post your job",
+    professionalAction: isArabic ? "اكتشف فرص العمل" : "Explore job opportunities",
+    popular: isArabic ? "تخصصاتنا" : "Our categories",
+    trust: isArabic ? "خدمات مهنية موثوقة" : "Trusted professional services",
+    quality: isArabic ? "سرعة وجودة عالية" : "Fast and quality service",
+    count: isArabic ? "تخصص متاح" : "Available categories",
   };
 
   const filteredRequests = useMemo(() => {
@@ -108,9 +115,8 @@ export default function HomeScreen() {
         <View style={[styles.header, isRTL && styles.rowReverse]}>
           <View style={[styles.brandArea, isRTL && styles.rowReverse]}>
             <View style={styles.logo}>
-              <Ionicons name="construct" size={25} color={COLORS.white} />
+              <Ionicons name="home" size={25} color={COLORS.white} />
             </View>
-
             <View>
               <Text style={styles.brandName}>KHEDMA</Text>
               <Text style={styles.brandSubtitle}>
@@ -119,15 +125,8 @@ export default function HomeScreen() {
             </View>
           </View>
 
-          <Pressable
-            style={styles.languageButton}
-            onPress={toggleLanguage}
-          >
-            <Ionicons
-              name="language-outline"
-              size={20}
-              color={COLORS.primary}
-            />
+          <Pressable style={styles.languageButton} onPress={toggleLanguage}>
+            <Ionicons name="language-outline" size={20} color={COLORS.primary} />
             <Text style={styles.languageText}>
               {isArabic ? "EN" : "ع"}
             </Text>
@@ -141,7 +140,51 @@ export default function HomeScreen() {
           <Text style={styles.welcomeSubtitle}>{words.subtitle}</Text>
         </View>
 
-        {/* WALLET CARD */}
+        {/* MAIN ADVERTISEMENT */}
+        <View style={styles.heroCard}>
+          <Image
+            source={require("../../assets/professionals-group.png")}
+            style={styles.heroImage}
+            resizeMode="contain"
+          />
+          <View style={styles.heroBottom}>
+            <Text style={styles.heroTitle}>{words.trust}</Text>
+            <Text style={styles.heroSubtitle}>{words.quality}</Text>
+          </View>
+        </View>
+
+        {/* CUSTOMER AND PROFESSIONAL ACTIONS */}
+        <View style={styles.roleCards}>
+          <Pressable
+            style={styles.roleCard}
+            onPress={() => router.push("/post")}
+          >
+            <View style={styles.roleIconBlue}>
+              <Ionicons name="search-outline" size={25} color={COLORS.white} />
+            </View>
+            <Text style={styles.roleTitle}>{words.customer}</Text>
+            <Text style={styles.roleDescription}>{words.customerAction}</Text>
+            <View style={styles.roleArrow}>
+              <Ionicons name="arrow-forward" size={17} color={COLORS.primary} />
+            </View>
+          </Pressable>
+
+          <Pressable
+            style={[styles.roleCard, styles.roleCardGreen]}
+            onPress={() => router.push("/profile")}
+          >
+            <View style={styles.roleIconGreen}>
+              <Ionicons name="construct-outline" size={25} color={COLORS.white} />
+            </View>
+            <Text style={styles.roleTitle}>{words.professional}</Text>
+            <Text style={styles.roleDescription}>{words.join}</Text>
+            <View style={styles.roleArrow}>
+              <Ionicons name="arrow-forward" size={17} color={COLORS.green} />
+            </View>
+          </Pressable>
+        </View>
+
+        {/* WALLET */}
         <Pressable
           style={styles.balanceCard}
           onPress={() => router.push("/wallet")}
@@ -150,11 +193,7 @@ export default function HomeScreen() {
             <View style={styles.balanceIcon}>
               <Ionicons name="wallet-outline" size={25} color={COLORS.white} />
             </View>
-            <Ionicons
-              name="arrow-up-right"
-              size={22}
-              color={COLORS.white}
-            />
+            <Ionicons name="arrow-up-right" size={22} color={COLORS.white} />
           </View>
 
           <Text style={[styles.balanceLabel, isRTL && styles.alignRight]}>
@@ -176,38 +215,25 @@ export default function HomeScreen() {
           </View>
         </Pressable>
 
-        {/* QUICK ACTIONS */}
-        <View style={[styles.quickActions, isRTL && styles.rowReverse]}>
-          <Pressable
-            style={styles.primaryAction}
-            onPress={() => router.push("/post")}
-          >
-            <Ionicons name="add-circle-outline" size={22} color={COLORS.white} />
-            <Text style={styles.primaryActionText}>{words.post}</Text>
-          </Pressable>
-
-          <Pressable
-            style={styles.secondaryAction}
-            onPress={() => router.push("/wallet")}
-          >
-            <Ionicons name="wallet-outline" size={22} color={COLORS.primary} />
-            <Text style={styles.secondaryActionText}>{words.wallet}</Text>
-          </Pressable>
-        </View>
+        {/* QUICK ACTION */}
+        <Pressable
+          style={styles.primaryAction}
+          onPress={() => router.push("/post")}
+        >
+          <Ionicons name="add-circle-outline" size={23} color={COLORS.white} />
+          <Text style={styles.primaryActionText}>{words.post}</Text>
+        </Pressable>
 
         {/* SEARCH */}
-        <View style={[styles.searchSection, isRTL && styles.alignRight]}>
-          <Text style={styles.sectionTitle}>
+        <View style={styles.searchSection}>
+          <Text style={[styles.sectionTitle, isRTL && styles.alignRight]}>
             {isArabic ? "ابحث عن الخدمة المناسبة" : "Find the right service"}
           </Text>
 
           <View style={[styles.searchBox, isRTL && styles.rowReverse]}>
             <Ionicons name="search-outline" size={21} color={COLORS.muted} />
             <TextInput
-              style={[
-                styles.searchInput,
-                isRTL && styles.inputRTL,
-              ]}
+              style={[styles.searchInput, isRTL && styles.inputRTL]}
               placeholder={words.search}
               placeholderTextColor={COLORS.muted}
               value={search}
@@ -226,9 +252,9 @@ export default function HomeScreen() {
         {/* CATEGORIES */}
         <View style={styles.section}>
           <View style={[styles.sectionHeader, isRTL && styles.rowReverse]}>
-            <Text style={styles.sectionTitle}>{words.categories}</Text>
+            <Text style={styles.sectionTitle}>{words.popular}</Text>
             <Text style={styles.categoryCount}>
-              {CATEGORIES.length}
+              {CATEGORIES.length} {words.count}
             </Text>
           </View>
 
@@ -245,14 +271,7 @@ export default function HomeScreen() {
               onPress={() => setSelectedCategory("all")}
             >
               <Text style={styles.categoryIcon}>✨</Text>
-              <Text
-                style={[
-                  styles.categoryName,
-                  selectedCategory === "all" && styles.categoryNameSelected,
-                ]}
-              >
-                {words.all}
-              </Text>
+              <Text style={styles.categoryName}>{words.all}</Text>
             </Pressable>
 
             {CATEGORIES.map((category) => (
@@ -284,18 +303,12 @@ export default function HomeScreen() {
         <View style={styles.section}>
           <View style={[styles.sectionHeader, isRTL && styles.rowReverse]}>
             <Text style={styles.sectionTitle}>{words.recent}</Text>
-            <Text style={styles.requestCount}>
-              {filteredRequests.length}
-            </Text>
+            <Text style={styles.requestCount}>{filteredRequests.length}</Text>
           </View>
 
           {filteredRequests.length === 0 ? (
             <View style={styles.emptyCard}>
-              <Ionicons
-                name="file-tray-outline"
-                size={42}
-                color={COLORS.muted}
-              />
+              <Ionicons name="file-tray-outline" size={42} color={COLORS.muted} />
               <Text style={styles.emptyText}>{words.empty}</Text>
             </View>
           ) : (
@@ -317,20 +330,13 @@ export default function HomeScreen() {
 
                     <View style={styles.requestHeading}>
                       <Text
-                        style={[
-                          styles.requestTitle,
-                          isRTL && styles.alignRight,
-                        ]}
+                        style={[styles.requestTitle, isRTL && styles.alignRight]}
                         numberOfLines={2}
                       >
                         {request.title}
                       </Text>
-
                       <Text
-                        style={[
-                          styles.requestCategory,
-                          isRTL && styles.alignRight,
-                        ]}
+                        style={[styles.requestCategory, isRTL && styles.alignRight]}
                       >
                         {category?.label[language] ?? request.categoryId}
                       </Text>
@@ -364,7 +370,6 @@ export default function HomeScreen() {
                         {request.location || words.location}
                       </Text>
                     </View>
-
                     <Text style={styles.detailsText}>{words.details}</Text>
                   </View>
                 </Pressable>
@@ -373,16 +378,15 @@ export default function HomeScreen() {
           )}
         </View>
 
-        {/* CONTACT COST INFORMATION */}
+        {/* CONTACT COST */}
         <View style={[styles.infoCard, isRTL && styles.rowReverse]}>
           <View style={styles.infoIcon}>
             <Ionicons
-              name="information-circle-outline"
+              name="shield-checkmark-outline"
               size={23}
               color={COLORS.primary}
             />
           </View>
-
           <View style={styles.infoContent}>
             <Text style={[styles.infoTitle, isRTL && styles.alignRight]}>
               {words.cost}
@@ -393,6 +397,7 @@ export default function HomeScreen() {
           </View>
         </View>
 
+        {/* FOOTER */}
         <View style={styles.footer}>
           <Text style={styles.footerBrand}>KHEDMA</Text>
           <Text style={styles.footerText}>
@@ -400,6 +405,7 @@ export default function HomeScreen() {
               ? "نربط الناس بالخدمات التي يحتاجونها"
               : "Connecting people with the services they need"}
           </Text>
+          <Text style={styles.footerCopyright}>© KHEDMA GLOBAL</Text>
         </View>
       </ScrollView>
 
@@ -413,20 +419,12 @@ export default function HomeScreen() {
         <View style={styles.modalOverlay}>
           <View style={styles.dhikrCard}>
             <View style={styles.dhikrIcon}>
-              <Ionicons
-                name="moon-outline"
-                size={30}
-                color={COLORS.primary}
-              />
+              <Ionicons name="moon-outline" size={30} color={COLORS.primary} />
             </View>
 
             <Text style={styles.dhikrTitle}>{words.dhikrTitle}</Text>
-
             <Text style={styles.dhikrText}>{words.dhikr}</Text>
-
-            <Text style={styles.dhikrMessage}>
-              {words.dhikrMessage}
-            </Text>
+            <Text style={styles.dhikrMessage}>{words.dhikrMessage}</Text>
 
             <Pressable
               style={styles.dhikrButton}
@@ -449,29 +447,22 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.background,
-  },
+  container: { flex: 1, backgroundColor: COLORS.background },
   scrollContent: {
     paddingHorizontal: 18,
     paddingTop: 12,
     paddingBottom: 35,
   },
+  rowReverse: { flexDirection: "row-reverse" },
+  alignRight: { textAlign: "right" },
+
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 25,
+    marginBottom: 23,
   },
-  rowReverse: {
-    flexDirection: "row-reverse",
-  },
-  brandArea: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-  },
+  brandArea: { flexDirection: "row", alignItems: "center", gap: 10 },
   logo: {
     width: 47,
     height: 47,
@@ -481,16 +472,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   brandName: {
-    fontSize: 19,
+    fontSize: 20,
     fontWeight: "900",
     color: COLORS.dark,
     letterSpacing: 1,
   },
-  brandSubtitle: {
-    fontSize: 11,
-    color: COLORS.muted,
-    marginTop: 2,
-  },
+  brandSubtitle: { fontSize: 11, color: COLORS.muted, marginTop: 2 },
   languageButton: {
     flexDirection: "row",
     alignItems: "center",
@@ -502,38 +489,77 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.border,
   },
-  languageText: {
-    color: COLORS.primary,
-    fontWeight: "800",
-    fontSize: 13,
-  },
-  welcomeSection: {
-    marginBottom: 18,
-  },
-  alignRight: {
-    textAlign: "right",
-  },
-  welcomeSmall: {
-    color: COLORS.muted,
-    fontSize: 14,
-  },
+  languageText: { color: COLORS.primary, fontWeight: "800", fontSize: 13 },
+
+  welcomeSection: { marginBottom: 17 },
+  welcomeSmall: { color: COLORS.muted, fontSize: 14 },
   welcomeTitle: {
     color: COLORS.dark,
-    fontSize: 28,
+    fontSize: 29,
     fontWeight: "900",
     marginTop: 4,
   },
-  welcomeSubtitle: {
-    color: COLORS.muted,
-    fontSize: 13,
-    marginTop: 6,
+  welcomeSubtitle: { color: COLORS.muted, fontSize: 13, marginTop: 6 },
+
+  heroCard: {
+    backgroundColor: COLORS.white,
+    borderRadius: 21,
+    overflow: "hidden",
+    marginBottom: 17,
+    borderWidth: 1,
+    borderColor: COLORS.border,
   },
+  heroImage: {
+    width: "100%",
+    height: 290,
+    backgroundColor: COLORS.white,
+  },
+  heroBottom: {
+    backgroundColor: COLORS.lightBlue,
+    paddingVertical: 13,
+    alignItems: "center",
+  },
+  heroTitle: { color: COLORS.dark, fontSize: 16, fontWeight: "900" },
+  heroSubtitle: { color: COLORS.primary, fontSize: 12, marginTop: 4, fontWeight: "700" },
+
+  roleCards: { flexDirection: "row", gap: 10, marginBottom: 17 },
+  roleCard: {
+    flex: 1,
+    backgroundColor: COLORS.white,
+    borderRadius: 17,
+    padding: 13,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    minHeight: 160,
+  },
+  roleCardGreen: { backgroundColor: "#F0FAF6" },
+  roleIconBlue: {
+    width: 43,
+    height: 43,
+    borderRadius: 13,
+    backgroundColor: COLORS.primary,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 10,
+  },
+  roleIconGreen: {
+    width: 43,
+    height: 43,
+    borderRadius: 13,
+    backgroundColor: COLORS.green,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 10,
+  },
+  roleTitle: { color: COLORS.dark, fontSize: 12, fontWeight: "900" },
+  roleDescription: { color: COLORS.muted, fontSize: 11, marginTop: 6 },
+  roleArrow: { alignSelf: "flex-end", marginTop: 8 },
+
   balanceCard: {
     backgroundColor: COLORS.primary,
     borderRadius: 23,
     padding: 20,
-    marginBottom: 16,
-    overflow: "hidden",
+    marginBottom: 15,
   },
   balanceTop: {
     flexDirection: "row",
@@ -549,25 +575,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  balanceLabel: {
-    color: "#DCEEFF",
-    fontSize: 13,
-  },
-  pointsRow: {
-    flexDirection: "row",
-    alignItems: "baseline",
-    gap: 9,
-    marginTop: 5,
-  },
-  pointsNumber: {
-    color: COLORS.white,
-    fontSize: 36,
-    fontWeight: "900",
-  },
-  pointsLabel: {
-    color: "#DCEEFF",
-    fontSize: 14,
-  },
+  balanceLabel: { color: "#DCEEFF", fontSize: 13 },
+  pointsRow: { flexDirection: "row", alignItems: "baseline", gap: 9, marginTop: 5 },
+  pointsNumber: { color: COLORS.white, fontSize: 36, fontWeight: "900" },
+  pointsLabel: { color: "#DCEEFF", fontSize: 14 },
   balanceBottom: {
     flexDirection: "row",
     alignItems: "center",
@@ -577,65 +588,29 @@ const styles = StyleSheet.create({
     paddingTop: 13,
     marginTop: 13,
   },
-  balanceAction: {
-    color: COLORS.white,
-    fontWeight: "700",
-    fontSize: 14,
-  },
-  quickActions: {
+  balanceAction: { color: COLORS.white, fontWeight: "700", fontSize: 14 },
+
+  primaryAction: {
+    backgroundColor: COLORS.primary,
+    borderRadius: 15,
+    paddingVertical: 16,
     flexDirection: "row",
-    gap: 11,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
     marginBottom: 26,
   },
-  primaryAction: {
-    flex: 1,
-    backgroundColor: COLORS.primary,
-    borderRadius: 14,
-    paddingVertical: 15,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 7,
-  },
-  primaryActionText: {
-    color: COLORS.white,
-    fontWeight: "800",
-    fontSize: 13,
-  },
-  secondaryAction: {
-    flex: 1,
-    backgroundColor: COLORS.white,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    paddingVertical: 15,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 7,
-  },
-  secondaryActionText: {
-    color: COLORS.primary,
-    fontWeight: "800",
-    fontSize: 13,
-  },
-  searchSection: {
-    marginBottom: 25,
-  },
-  section: {
-    marginBottom: 25,
-  },
+  primaryActionText: { color: COLORS.white, fontWeight: "900", fontSize: 14 },
+
+  searchSection: { marginBottom: 25 },
+  section: { marginBottom: 25 },
   sectionHeader: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     marginBottom: 14,
   },
-  sectionTitle: {
-    color: COLORS.text,
-    fontSize: 17,
-    fontWeight: "900",
-  },
+  sectionTitle: { color: COLORS.text, fontSize: 17, fontWeight: "900" },
   searchBox: {
     flexDirection: "row",
     alignItems: "center",
@@ -648,28 +623,18 @@ const styles = StyleSheet.create({
     gap: 10,
     marginTop: 12,
   },
-  searchInput: {
-    flex: 1,
-    color: COLORS.text,
-    fontSize: 13,
-    height: "100%",
-  },
-  inputRTL: {
-    textAlign: "right",
-  },
+  searchInput: { flex: 1, color: COLORS.text, fontSize: 13, height: "100%" },
+  inputRTL: { textAlign: "right" },
   categoryCount: {
     color: COLORS.primary,
     backgroundColor: COLORS.lightBlue,
     paddingHorizontal: 10,
-    paddingVertical: 4,
+    paddingVertical: 5,
     borderRadius: 10,
-    fontSize: 12,
+    fontSize: 10,
     fontWeight: "800",
   },
-  categoryList: {
-    gap: 10,
-    paddingBottom: 3,
-  },
+  categoryList: { gap: 10, paddingBottom: 3 },
   categoryCard: {
     width: 100,
     height: 105,
@@ -681,29 +646,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: 9,
   },
-  categorySelected: {
-    backgroundColor: COLORS.lightBlue,
-    borderColor: COLORS.primary,
-    borderWidth: 1.5,
-  },
-  categoryIcon: {
-    fontSize: 27,
-    marginBottom: 8,
-  },
-  categoryName: {
-    color: COLORS.text,
-    fontSize: 11,
-    fontWeight: "700",
-    textAlign: "center",
-  },
-  categoryNameSelected: {
-    color: COLORS.primary,
-  },
-  requestCount: {
-    color: COLORS.primary,
-    fontSize: 13,
-    fontWeight: "800",
-  },
+  categorySelected: { backgroundColor: COLORS.lightBlue, borderColor: COLORS.primary, borderWidth: 1.5 },
+  categoryIcon: { fontSize: 27, marginBottom: 8 },
+  categoryName: { color: COLORS.text, fontSize: 11, fontWeight: "700", textAlign: "center" },
+  categoryNameSelected: { color: COLORS.primary },
+  requestCount: { color: COLORS.primary, fontSize: 13, fontWeight: "800" },
+
   requestCard: {
     backgroundColor: COLORS.white,
     borderRadius: 17,
@@ -712,11 +660,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.border,
   },
-  requestTop: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 11,
-  },
+  requestTop: { flexDirection: "row", alignItems: "center", gap: 11 },
   requestIcon: {
     width: 48,
     height: 48,
@@ -725,29 +669,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  requestEmoji: {
-    fontSize: 25,
-  },
-  requestHeading: {
-    flex: 1,
-  },
-  requestTitle: {
-    color: COLORS.text,
-    fontWeight: "800",
-    fontSize: 14,
-  },
-  requestCategory: {
-    color: COLORS.primary,
-    fontSize: 11,
-    fontWeight: "700",
-    marginTop: 5,
-  },
-  requestDescription: {
-    color: COLORS.muted,
-    fontSize: 12,
-    lineHeight: 19,
-    marginTop: 13,
-  },
+  requestEmoji: { fontSize: 25 },
+  requestHeading: { flex: 1 },
+  requestTitle: { color: COLORS.text, fontWeight: "800", fontSize: 14 },
+  requestCategory: { color: COLORS.primary, fontSize: 11, fontWeight: "700", marginTop: 5 },
+  requestDescription: { color: COLORS.muted, fontSize: 12, lineHeight: 19, marginTop: 13 },
   requestFooter: {
     flexDirection: "row",
     alignItems: "center",
@@ -757,23 +683,9 @@ const styles = StyleSheet.create({
     paddingTop: 12,
     marginTop: 12,
   },
-  locationRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-    flex: 1,
-  },
-  locationText: {
-    color: COLORS.muted,
-    fontSize: 11,
-    flexShrink: 1,
-  },
-  detailsText: {
-    color: COLORS.primary,
-    fontSize: 11,
-    fontWeight: "800",
-    marginLeft: 8,
-  },
+  locationRow: { flexDirection: "row", alignItems: "center", gap: 4, flex: 1 },
+  locationText: { color: COLORS.muted, fontSize: 11, flexShrink: 1 },
+  detailsText: { color: COLORS.primary, fontSize: 11, fontWeight: "800", marginLeft: 8 },
   emptyCard: {
     backgroundColor: COLORS.white,
     borderRadius: 17,
@@ -782,11 +694,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.border,
   },
-  emptyText: {
-    color: COLORS.muted,
-    fontSize: 13,
-    marginTop: 12,
-  },
+  emptyText: { color: COLORS.muted, fontSize: 13, marginTop: 12 },
+
   infoCard: {
     flexDirection: "row",
     alignItems: "center",
@@ -804,36 +713,15 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  infoContent: {
-    flex: 1,
-  },
-  infoTitle: {
-    color: COLORS.text,
-    fontSize: 12,
-    fontWeight: "700",
-  },
-  infoDescription: {
-    color: COLORS.primary,
-    fontSize: 13,
-    fontWeight: "900",
-    marginTop: 4,
-  },
-  footer: {
-    alignItems: "center",
-    paddingVertical: 12,
-  },
-  footerBrand: {
-    color: COLORS.primary,
-    fontSize: 17,
-    fontWeight: "900",
-    letterSpacing: 2,
-  },
-  footerText: {
-    color: COLORS.muted,
-    fontSize: 11,
-    marginTop: 5,
-    textAlign: "center",
-  },
+  infoContent: { flex: 1 },
+  infoTitle: { color: COLORS.text, fontSize: 12, fontWeight: "700" },
+  infoDescription: { color: COLORS.primary, fontSize: 13, fontWeight: "900", marginTop: 4 },
+
+  footer: { alignItems: "center", paddingVertical: 15 },
+  footerBrand: { color: COLORS.primary, fontSize: 19, fontWeight: "900", letterSpacing: 2 },
+  footerText: { color: COLORS.muted, fontSize: 11, marginTop: 5, textAlign: "center" },
+  footerCopyright: { color: COLORS.muted, fontSize: 9, marginTop: 9 },
+
   modalOverlay: {
     flex: 1,
     backgroundColor: "rgba(13,35,57,0.55)",
@@ -858,12 +746,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginBottom: 15,
   },
-  dhikrTitle: {
-    color: COLORS.dark,
-    fontSize: 21,
-    fontWeight: "900",
-    marginBottom: 18,
-  },
+  dhikrTitle: { color: COLORS.dark, fontSize: 21, fontWeight: "900", marginBottom: 18 },
   dhikrText: {
     color: COLORS.primary,
     fontSize: 19,
@@ -886,15 +769,6 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
     alignItems: "center",
   },
-  dhikrButtonText: {
-    color: COLORS.white,
-    fontSize: 14,
-    fontWeight: "900",
-  },
-  closeButton: {
-    position: "absolute",
-    top: 13,
-    right: 13,
-    padding: 5,
-  },
+  dhikrButtonText: { color: COLORS.white, fontSize: 14, fontWeight: "900" },
+  closeButton: { position: "absolute", top: 13, right: 13, padding: 5 },
 });
