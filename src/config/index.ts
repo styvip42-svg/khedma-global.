@@ -57,7 +57,50 @@ export const POINT_PACKAGES: PointPackage[] = [
   { id: "pro", points: 1200, priceDzd: 10000 },
 ];
 
+
 export const PAYMENT_METHODS: PaymentMethod[] = [
+  {
+    id: "edahabia",
+    countries: ["DZ"],
+    label: { en: "Edahabia", ar: "البطاقة الذهبية" },
+    kind: "online",
+    instructions: {
+      en: "Secure Edahabia payment will be available after connecting an official payment gateway. Never share your card number or CVV inside the app.",
+      ar: "سيصبح الشحن بالبطاقة الذهبية متاحاً بعد ربط بوابة دفع رسمية وآمنة. لا تدخل رقم بطاقتك أو رمز CVV داخل التطبيق."
+    },
+  },
+  {
+    id: "paypal",
+    countries: ["*"],
+    label: { en: "PayPal", ar: "باي بال" },
+    kind: "online",
+    instructions: {
+      en: "PayPal checkout will be available when connected by the app administrator. Do not send money to an unofficial account.",
+      ar: "سيصبح الدفع عبر باي بال متاحاً بعد ربطه من مسؤول التطبيق. لا ترسل الأموال إلى حساب غير رسمي."
+    },
+  },
+  {
+    id: "redotpay",
+    countries: ["*"],
+    label: { en: "RedotPay", ar: "ريدوت باي" },
+    kind: "online",
+    instructions: {
+      en: "RedotPay checkout will be enabled after the administrator configures the official payment link.",
+      ar: "سيتم تفعيل الدفع عبر ريدوت باي بعد إعداد رابط الدفع الرسمي من المسؤول."
+    },
+  },
+  {
+    id: "bank-transfer",
+    countries: ["MA", "TN", "FR", "GB", "US"],
+    label: { en: "Local bank transfer", ar: "تحويل بنكي محلي" },
+    kind: "manual",
+    instructions: {
+      en: "Local transfer details must be configured by the administrator for your country. Contact support before sending money.",
+      ar: "يجب إعداد تفاصيل التحويل المحلي من المسؤول حسب بلدك. تواصل مع الدعم قبل إرسال الأموال."
+    },
+  },
+];
+
   {
     id: "edahabia",
     countries: ["DZ"],
